@@ -104,7 +104,7 @@ nexus_stellar/reconcile.py   pure matching logic + report (unit-tested)
 nexus_stellar/horizon.py     Horizon fetch with retry/backoff
 nexus_stellar/demo.py        self-contained testnet end-to-end demo
 nexus_stellar/cli.py         reconcile / demo commands
-tests/test_reconcile.py      9 offline unit tests
+tests/test_reconcile.py      16 offline unit tests
 examples/demo-index.json     index matching the recorded demo run
 evidence/testnet-proof.json  recorded run: accounts, tx hashes, report
 ```
@@ -116,3 +116,40 @@ MIT — see `LICENSE`.
 Built by LumiaProAI (AI-assisted development, human-supervised). The
 reconciliation model originates from NEXUS SOVEREIGN; all Stellar code in
 this repository was written during the hackathon window.
+
+## Verify in 60 seconds (offline, no Friendbot, no network)
+
+```bash
+python -m unittest discover -s tests -v   # 16 tests, offline
+cat examples/sample-report.json           # deterministic sample output
+```
+
+The sample report is generated from the recorded testnet proof hashes
+(`evidence/testnet-proof.json`) against the deliberately imperfect index
+in `examples/demo-index.json`: coverage 75%, precision 75%, amount
+fidelity 66.67%, INV-003 settled-but-unindexed, INV-004 a −9 XLM
+mismatch, INV-005 indexed-but-never-settled. The full testnet demo
+(`python -m nexus_stellar.cli demo`) additionally creates fresh testnet
+accounts via Friendbot and settles four new payments.
+
+## How judges can verify the on-chain proof
+
+1. Open any hash above in the Stellar testnet explorer
+   (`https://stellar.expert/explorer/testnet/tx/<hash>`) — each is
+   `successful: true`, ledgers 6244028–6244031.
+2. Or query Horizon directly: `GET https://horizon-testnet.stellar.org/transactions/<hash>`.
+3. Run the reconciler read-only against the merchant account with
+   `examples/demo-index.json` and compare with `examples/sample-report.json`.
+
+## Architecture
+
+```
+Horizon (payments + memos) ──► nexus_stellar/horizon.py  (fetch, retry/backoff)
+Platform index (JSON)      ──► nexus_stellar/reconcile.py (pure matching, Decimal)
+                               nexus_stellar/cli.py       (demo / reconcile commands)
+                               nexus_stellar/demo.py      (testnet end-to-end demo)
+```
+
+`reconcile.py` has no network or signing code: it is a pure function
+from (index, payments) to a report, which is why the whole test suite
+runs offline. Only `demo.py` signs, and only with throwaway testnet keys.

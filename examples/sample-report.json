@@ -1,0 +1,55 @@
+{
+  "account": "GAD6GNSMYAYSZ4BSG5KRKBISP3NQ24JKMUW5PURJOMRGZ5IK44H2PURF",
+  "indexTotal": 4,
+  "onchainTotal": 4,
+  "coveragePct": 75.0,
+  "precisionPct": 75.0,
+  "amountFidelityPct": 66.67,
+  "matched": [
+    {
+      "invoiceId": "INV-001",
+      "txHash": "933ff9355d19bb31c0f67f0edc56b67deaae6cace74acf9f95eafa12e157f834",
+      "payer": "GCFD6BWMGLCXXPIL54ZE6OFO5LF3P56AMJ65OTVAH6YUXZOIUMSAAM2N",
+      "asset": "XLM",
+      "indexedAmount": "25",
+      "onchainAmount": "25.0000000"
+    },
+    {
+      "invoiceId": "INV-002",
+      "txHash": "b555266ea6eaf07d6daadd4b1eddea64fefa3e654dc01f62af6ceb78c921dea3",
+      "payer": "GB42FQUT7M6E7S7YGREB3FPPMM5X474AMUBFKQQVKBDT2TNRU3NEWZ4P",
+      "asset": "XLM",
+      "indexedAmount": "40.5",
+      "onchainAmount": "40.5000000"
+    }
+  ],
+  "amountMismatches": [
+    {
+      "invoiceId": "INV-004",
+      "txHash": "350900b06b5693e5d3bd4d1676bc989c9336f66138377d5eaa59d18a28bd41ec",
+      "payer": "GB42FQUT7M6E7S7YGREB3FPPMM5X474AMUBFKQQVKBDT2TNRU3NEWZ4P",
+      "asset": "XLM",
+      "indexedAmount": "99",
+      "onchainAmount": "90.0000000",
+      "delta": "-9.0000000"
+    }
+  ],
+  "notIndexed": [
+    {
+      "txHash": "cd2312bc445ffa983c7a712675bd24254c8ef0c702006173112f5d91db9fd6d0",
+      "payer": "GCFD6BWMGLCXXPIL54ZE6OFO5LF3P56AMJ65OTVAH6YUXZOIUMSAAM2N",
+      "amount": "12.7500000",
+      "asset": "XLM",
+      "memo": "INV-003",
+      "createdAt": "2026-12-14T10:23:23Z"
+    }
+  ],
+  "missingOnChain": [
+    {
+      "invoiceId": "INV-005",
+      "indexedAmount": "60",
+      "asset": "XLM",
+      "payer": "GCFD6BWMGLCXXPIL54ZE6OFO5LF3P56AMJ65OTVAH6YUXZOIUMSAAM2N"
+    }
+  ]
+}
